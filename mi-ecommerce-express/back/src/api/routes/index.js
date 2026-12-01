@@ -1,7 +1,10 @@
-import { Router } from "express";
-import productRoutes from "./productApiRoutes.js";
-import legacyRoutes from "../../../routes.js";
-const router=Router();
-router.use("/products",productRoutes);
-router.use(legacyRoutes);
-export default router;
+const router=require('express').Router();
+const wrap=require('./asyncRoute');
+const db=require('../../../../bd/database');
+router.use('/products',require('./productApiRoutes'));
+router.use('/categories',require('./categoryApiRoutes'));
+router.use('/auth',require('./authApiRoutes'));
+router.use('/orders',require('./orderApiRoutes'));
+router.use('/favorites',require('./favoriteApiRoutes'));
+router.get('/health',wrap(async(req,res)=>{await db.query('SELECT 1');res.json({ok:true,database:'connected'});}));
+module.exports=router;

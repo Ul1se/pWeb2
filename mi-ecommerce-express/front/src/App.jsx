@@ -1,3 +1,4 @@
+// React Router: define qué componente se renderiza para cada URL. StoreProvider comparte el estado con las páginas.
 import {Routes,Route} from "react-router-dom";
 import Layout from "./components/Layout";
 import {StoreProvider} from "./context/StoreContext";

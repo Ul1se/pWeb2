@@ -1,9 +1,6 @@
-import { Router } from "express";
-import * as productApiController from "../controllers/productApiController.js";
-const router=Router();
-router.get("/",productApiController.list);
-router.get("/:id",productApiController.detail);
-router.post("/",productApiController.add);
-router.put("/:id",productApiController.update);
-router.delete("/:id",productApiController.remove);
-export default router;
+const router=require('express').Router();
+const c=require('../controllers/productApiController');
+const wrap=require('./asyncRoute');
+const {verifyToken,requireAdmin}=require('../../middleware/auth');
+router.get('/',wrap(c.list));router.get('/:id',wrap(c.detail));router.post('/',verifyToken,requireAdmin,wrap(c.add));router.put('/:id',verifyToken,requireAdmin,wrap(c.update));router.delete('/:id',verifyToken,requireAdmin,wrap(c.remove));
+module.exports=router;

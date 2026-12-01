@@ -8,7 +8,7 @@ export async function request(path,{token,...options}={}){
 export const productsApi={
  all:async()=>{const first=await request("/products?page=1&limit=100");if(Array.isArray(first))return first;const products=[...first.data];for(let page=2;page<=first.meta.totalPages;page++){const result=await request("/products?page="+page+"&limit=100");products.push(...result.data)}return products;},categories:()=>request("/categories"),
  create:async(item,token)=>{const result=await request("/products",{method:"POST",body:JSON.stringify(item),token});return result.data||result;},
- update:(id,item,token)=>request("/products/"+id,{method:"PUT",body:JSON.stringify(item),token}),
+ update:async(id,item,token)=>{const result=await request("/products/"+id,{method:"PUT",body:JSON.stringify(item),token});return result.data||result;},
  remove:(id,token)=>request("/products/"+id,{method:"DELETE",token})
 };
 export const authApi={

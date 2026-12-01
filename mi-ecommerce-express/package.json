@@ -1,15 +1,19 @@
 {
   "name": "mi-ecommerce-express",
   "private": true,
-  "type": "module",
+  "type": "commonjs",
   "scripts": {
     "start": "node back/server.js",
     "dev": "node --watch back/server.js",
-    "build": "npm --prefix front install && npm --prefix front run build"
+    "build": "npm --prefix front install && npm --prefix front run build",
+    "test": "node --test back/tests"
   },
   "dependencies": {
     "express": "^4.21.2",
     "cors": "^2.8.5",
-    "@neondatabase/serverless": "^0.10.4"
+    "pg": "^8.13.0",
+    "bcrypt": "^6.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.4.7"
   }
 }

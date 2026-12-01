@@ -1,3 +1,4 @@
+// Provider: expone estado global y acciones; useContext permite consumirlos sin prop drilling.
 // Context API comparte el estado global de usuario y carrito entre componentes React.
 import {createContext,useContext,useEffect,useMemo,useState} from "react";
 import {authApi,favoritesApi} from "../services/api";

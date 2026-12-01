@@ -1,3 +1,4 @@
+// Custom hook: separa carga, error, estado y actualizaciones WebSocket de los componentes visuales.
 import {useCallback,useEffect,useRef,useState} from "react";
 import {productsApi} from "../services/api";
 export function useProducts(){
