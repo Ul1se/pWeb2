@@ -1,17 +1,17 @@
 // Custom hook: separa carga, error, estado y actualizaciones WebSocket de los componentes visuales.
 import {useCallback,useEffect,useRef,useState} from "react";
 import {productsApi} from "../services/api";
-export function useProducts(){
+export function useProducts({q='',category='',sort=''}={}){
  const [products,setProducts]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const [live,setLive]=useState("unconfigured");
  const latest=useRef(0);
  const reload=useCallback(async({silent=false}={})=>{
   const request=++latest.current;
   if(!silent){setLoading(true);setError("")}
-  try{const result=await productsApi.all();if(request===latest.current){setProducts(result);setError("")}}
+  try{const result=await productsApi.all({q,category,sort});if(request===latest.current){setProducts(result);setError("")}}
   catch(e){if(request===latest.current)setError(e.message)}
   finally{if(request===latest.current)setLoading(false)}
- },[]);
+ },[q,category,sort]);
  useEffect(()=>{reload()},[reload]);
  useEffect(()=>{
   const url=import.meta.env.VITE_WS_URL;

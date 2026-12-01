@@ -26,5 +26,5 @@ export default function Layout(){
  </div>
  <div className="profile-dropdown-footer"><button role="menuitem" onClick={toggleTheme}>{theme==="light"?<Moon size={20}/>:<Sun size={20}/>}Cambiar a Tema {theme==="light"?"Oscuro":"Claro"}</button><button role="menuitem" onClick={()=>{setSession(null);setOpen(false);navigate("/")}}><LogOut size={20}/>Cerrar sesión</button></div>
  </div>}</div>:<><NavLink className="user-pill" to="/login"><UserRound size={17}/>Ingresar</NavLink><button className="theme-guest" type="button" onClick={toggleTheme} aria-label={theme==="light"?"Activar tema oscuro":"Activar tema claro"}>{theme==="light"?<Moon size={19}/>:<Sun size={19}/>}</button></>}
- </nav></header><main className="container"><Outlet/></main><footer className="footer"><span>♥　●　◎　▶</span><small>© MiEcommerce. Todos los derechos reservados.</small><span> App Store　▷ Google Play</span></footer></div>;
+ </nav></header><main className="container"><Outlet/></main><footer className="footer"><span>♥　●　◎　▶</span><small>© MiEcommerce. Todos los derechos reservados. · <a href="/ssr">Catálogo EJS</a></small><span> App Store　▷ Google Play</span></footer></div>;
 }

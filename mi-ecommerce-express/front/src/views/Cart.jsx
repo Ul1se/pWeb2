@@ -18,7 +18,7 @@ export default function Cart(){
  {confirmed?<div className="notice"><h2>¡Pedido confirmado!</h2><p>Pedido N.º {confirmed.id} · {money(confirmed.total)}</p><Link className="button" to="/">Seguir comprando</Link></div>:
  cart.length?<><div className="cart-items">{cart.map(p=><CartItem key={p.id} product={p} onChange={change} onRemove={remove}/>)}</div>
  <div className="cart-total"><span>Total a pagar</span><strong>{money(total)}</strong></div>
- <div className="cart-checkout"><button onClick={checkout} disabled={busy}>{busy?"Confirmando...":"Confirmar pedido"}</button>
+ <div className="cart-checkout"><button type="button" className="secondary" disabled={busy} onClick={clear}>Vaciar carrito</button><button onClick={checkout} disabled={busy}>{busy?"Confirmando...":"Confirmar pedido"}</button>
  {!session&&<small>Ingresá a tu cuenta para confirmar el pedido.</small>}{error&&<p role="alert" className="error-text">{error}</p>}</div></>:
  <div className="notice">Tu carrito está vacío. <Link to="/">Ver productos</Link></div>}</section>
 }
