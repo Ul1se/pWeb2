@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node back/server.js",
     "dev": "node --watch back/server.js",
-    "build": "npm --prefix front install && npm --prefix front run build",
+    "build": "npm test && npm --prefix front install && npm --prefix front run build",
     "test": "node --test back/tests"
   },
   "dependencies": {

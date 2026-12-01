@@ -1,2 +1,3 @@
-// Vercel conserva la URL original de la petición al ejecutar Express.
-module.exports=require('../back/app');
+// Adaptador para Vercel: reconstruye el path si la plataforma reescribe la petición.
+const app=require('../back/app');
+module.exports=(req,res)=>{const url=new URL(req.url,'http://localhost');const path=url.searchParams.get('route');if(url.pathname==='/api/index'&&path&&/^v1(?:\/|$)/.test(path)){url.pathname='/api/'+path;url.searchParams.delete('route');req.url=url.pathname+url.search;}return app(req,res);};

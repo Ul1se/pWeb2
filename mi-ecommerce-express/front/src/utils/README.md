@@ -1,0 +1,1 @@
+Funciones de utilidad reutilizables, independientes de los componentes.

@@ -1,0 +1,1 @@
+Recursos visuales: el catálogo conserva URLs de imágenes provenientes de la API. Los recursos estáticos locales pueden guardarse en assets/images.

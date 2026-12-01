@@ -6,5 +6,6 @@ router.use('/categories',require('./categoryApiRoutes'));
 router.use('/auth',require('./authApiRoutes'));
 router.use('/orders',require('./orderApiRoutes'));
 router.use('/favorites',require('./favoriteApiRoutes'));
+router.get('/stats',require('../../middleware/auth').verifyToken,require('../../middleware/auth').requireAdmin,wrap(require('../controllers/statsApiController').summary));
 router.get('/health',wrap(async(req,res)=>{await db.query('SELECT 1');res.json({ok:true,database:'connected'});}));
 module.exports=router;
