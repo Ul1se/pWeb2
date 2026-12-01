@@ -27,7 +27,7 @@ export default async function handler(req,res){
   res.setHeader("Cache-Control","no-store");
   if(!process.env.DATABASE_URL||!secret)return fail(res,503,"El servicio no está configurado.");
   const url = new URL(req.url,"https://localhost");
-  const route=req.path.split("/").filter(Boolean);
+  const route=req.originalUrl.split("?")[0].replace(/^\/api(?:\/v1)?\/?/,"").split("/").filter(Boolean);
   try{
     if(route[0]==="health"&&req.method==="GET"){await sql`SELECT 1`;return res.json({ok:true,database:"connected"});}
     if(route[0]==="products"&&route.length===1&&req.method==="GET"){return res.json(await sql`SELECT p.id,p.name,p.description,p.price,p.stock,p.category_id,p.image,p.emoji,p.featured,c.name AS category FROM products p LEFT JOIN categories c ON c.id=p.category_id ORDER BY p.id`);}
@@ -92,7 +92,7 @@ export default async function handler(req,res){
       const p=req.body||{};const name=String(p.name||"").trim(),price=Number(p.price),stock=Number(p.stock),category=Number(p.category_id);
       if(!name||name.length>180||!Number.isSafeInteger(price)||price<0||!Number.isSafeInteger(stock)||stock<0||!Number.isInteger(category))return fail(res,400,"Completá los datos del producto correctamente.");
       const description=String(p.description||"").slice(0,2000),emoji=p.emoji?String(p.emoji).slice(0,16):null,image=p.image?String(p.image).slice(0,1000):null,featured=Boolean(p.featured);
-      if(req.method==="POST"){const result=await sql`INSERT INTO products(name,description,price,stock,category_id,emoji,image,featured) VALUES(${name},${description},${price},${stock},${category},${emoji},${image},${featured}) RETURNING id`;await notifyProductChanged(result[0].id);return res.status(201).json(result[0]);}
+      if(req.method==="POST"){const result=await sql`INSERT INTO products(name,description,price,stock,category_id,emoji,image,featured) VALUES(${name},${description},${price},${stock},${category},${emoji},${image},${featured}) RETURNING id`;await notifyProductChanged(result[0].id);return res.status(201).location(`/api/v1/products/${result[0].id}`).json({data:result[0]});}
       if(!Number.isInteger(id))return fail(res,400,"ID inválido.");const rows=await sql`UPDATE products SET name=${name},description=${description},price=${price},stock=${stock},category_id=${category},emoji=${emoji},image=${image},featured=${featured} WHERE id=${id} RETURNING id`;if(rows.length)await notifyProductChanged(id);return rows.length?res.json(rows[0]):fail(res,404,"Producto no encontrado.");
     }
     return fail(res,404,"Ruta no encontrada.");

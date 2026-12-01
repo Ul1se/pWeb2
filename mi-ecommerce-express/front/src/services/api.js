@@ -1,13 +1,13 @@
 // Fetch conecta React con Express mediante HTTP y respuestas JSON.
-const BASE=import.meta.env.VITE_API_URL||"/api";
+const BASE=import.meta.env.VITE_API_URL||"/api/v1";
 export async function request(path,{token,...options}={}){
  const headers={...(options.body?{"Content-Type":"application/json"}:{}),...(token?{Authorization:"Bearer "+token}:{}),...options.headers};
  let res;try{res=await fetch(BASE+path,{...options,headers})}catch{throw new Error("No se pudo conectar con el servidor.")}
  const data=await res.json().catch(()=>null);if(!res.ok)throw new Error(data?.error||"Error HTTP "+res.status);return data;
 }
 export const productsApi={
- all:()=>request("/products"),categories:()=>request("/categories"),
- create:(item,token)=>request("/products",{method:"POST",body:JSON.stringify(item),token}),
+ all:async()=>{const first=await request("/products?page=1&limit=100");if(Array.isArray(first))return first;const products=[...first.data];for(let page=2;page<=first.meta.totalPages;page++){const result=await request("/products?page="+page+"&limit=100");products.push(...result.data)}return products;},categories:()=>request("/categories"),
+ create:async(item,token)=>{const result=await request("/products",{method:"POST",body:JSON.stringify(item),token});return result.data||result;},
  update:(id,item,token)=>request("/products/"+id,{method:"PUT",body:JSON.stringify(item),token}),
  remove:(id,token)=>request("/products/"+id,{method:"DELETE",token})
 };
