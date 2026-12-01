@@ -20,3 +20,7 @@ export const authApi={
 export const ordersApi={create:(items,token)=>request("/orders",{method:"POST",body:JSON.stringify({items}),token}),all:token=>request("/orders",{token}),details:(id,token)=>request("/orders/"+id,{token})};
 
 export const favoritesApi={all:token=>request("/favorites",{token}),add:(id,token)=>request("/favorites/"+id,{method:"POST",token}),remove:(id,token)=>request("/favorites/"+id,{method:"DELETE",token})};
+
+// Servicios del dashboard: solo HTTP; las reglas de negocio están en Express.
+export const categoriesApi={all:()=>request("/categories"),create:(name,token)=>request("/categories",{method:"POST",token,body:JSON.stringify({name})}),update:(id,name,token)=>request("/categories/"+id,{method:"PUT",token,body:JSON.stringify({name})}),remove:(id,token)=>request("/categories/"+id,{method:"DELETE",token})};
+export const statsApi={summary:token=>request("/stats",{token})};

@@ -1,0 +1,9 @@
+import {useState} from "react";
+import {categoriesApi} from "../../../services/api";
+// Formulario controlado: useState almacena el valor y onSubmit envía la petición.
+export default function CategoryManager({categories,token,onChange}){
+ const [name,setName]=useState(""),[editing,setEditing]=useState(null),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
+ async function save(e){e.preventDefault();setBusy(true);setMessage("");try{if(editing)await categoriesApi.update(editing,name,token);else await categoriesApi.create(name,token);setName("");setEditing(null);await onChange();setMessage("Categoría guardada.");}catch(e){setMessage(e.message)}finally{setBusy(false)}}
+ async function remove(id){if(!confirm("¿Eliminar categoría?"))return;setBusy(true);try{await categoriesApi.remove(id,token);await onChange();setMessage("Categoría eliminada.");}catch(e){setMessage(e.message)}finally{setBusy(false)}}
+ return <section className="admin-list"><h2>Administrar categorías</h2><form className="admin-form" onSubmit={save}><label>Nombre<input value={name} onChange={e=>setName(e.target.value)} required maxLength={100}/></label><button disabled={busy}>{editing?"Guardar cambios":"Crear categoría"}</button>{editing&&<button type="button" className="secondary" onClick={()=>{setEditing(null);setName("")}}>Cancelar</button>}</form>{categories.map(c=><div className="admin-row" key={c.id}><strong>{c.name}</strong><div><button className="secondary" disabled={busy} onClick={()=>{setEditing(c.id);setName(c.name)}}>Editar</button><button className="danger" disabled={busy} onClick={()=>remove(c.id)}>Eliminar</button></div></div>)}<p role="status">{message}</p></section>;
+}
