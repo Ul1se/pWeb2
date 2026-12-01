@@ -7,8 +7,21 @@
       "destination": "/api/index?route=:path*"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/ssr",
+      "destination": "/api/index?web="
+    },
+    {
+      "source": "/ssr/:path*",
+      "destination": "/api/index?web=:path*"
+    },
+    {
+      "source": "/((?!api/|ssr).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "back/src/views/**"
+    }
+  }
 }

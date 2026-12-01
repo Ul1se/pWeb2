@@ -4,7 +4,7 @@ import {Laptop,Utensils,Wine,Shirt,Gamepad2,CarFront,Sofa,Gift,ArrowUpRight,Pack
 import ProductGrid from "../components/organisms/ProductGrid";
 import {useProducts} from "../hooks/useProducts";
 import {money} from "../components/ProductCard";
-import "../storefront.scss";
+import "../styles/storefront.scss";
 
 const categories=[["Electrónica",Laptop],["Alimentos",Utensils],["Bebidas",Wine],["Indumentaria",Shirt],["Juegos",Gamepad2],["Automotor",CarFront],["Hogar",Sofa],["Otros",Gift]];
 function CategoryStrip({selected,onSelect}){

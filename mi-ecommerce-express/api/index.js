@@ -1,3 +1,2 @@
-// Adaptador para Vercel: reconstruye el path si la plataforma reescribe la petición.
 const app=require('../back/app');
-module.exports=(req,res)=>{const url=new URL(req.url,'http://localhost');const path=url.searchParams.get('route');if(url.pathname==='/api/index'&&path&&/^v1(?:\/|$)/.test(path)){url.pathname='/api/'+path;url.searchParams.delete('route');req.url=url.pathname+url.search;}return app(req,res);};
+module.exports=(req,res)=>{const url=new URL(req.url,'http://localhost');if(url.pathname==='/api/index'){const route=url.searchParams.get('route'),web=url.searchParams.get('web');if(route&&/^v1(?:\/|$)/.test(route)){url.pathname='/api/'+route;url.searchParams.delete('route');}else if(web!==null){url.pathname='/ssr/'+web;url.searchParams.delete('web');}req.url=url.pathname+url.search;}return app(req,res);};
