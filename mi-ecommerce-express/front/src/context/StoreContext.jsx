@@ -10,6 +10,8 @@ export function StoreProvider({children}){
  const [session,setSession]=useState(()=>{const saved=read("pweb2-session",null);return saved?.token?.includes(".")?saved:null;});
  useEffect(()=>{if(session?.token){authApi.me(session.token).then(user=>setSession(old=>old?{...old,user}:old)).catch(()=>setSession(null))}},[]);
  useEffect(()=>{let alive=true;if(!session?.token){setFavorites([]);return}favoritesApi.all(session.token).then(items=>{if(alive)setFavorites(items.map(p=>p.id))}).catch(()=>{if(alive)setFavorites([])});return()=>{alive=false}},[session?.token]);
+ // El evento storage sincroniza otras pestañas de React, sin confundirlo con WebSocket.
+ useEffect(()=>{function sync(e){if(e.key==="pweb2-cart"&&e.storageArea===localStorage){try{const data=JSON.parse(e.newValue||"[]");if(Array.isArray(data))setCart(data)}catch{}}}window.addEventListener("storage",sync);return()=>window.removeEventListener("storage",sync)},[]);
  useEffect(()=>localStorage.setItem("pweb2-cart",JSON.stringify(cart)),[cart]);
  useEffect(()=>{if(session)localStorage.setItem("pweb2-session",JSON.stringify(session));else localStorage.removeItem("pweb2-session")},[session]);
  const add=product=>setCart(items=>{const existing=items.find(i=>i.id===product.id);return existing?items.map(i=>i.id===product.id?{...i,quantity:i.quantity+1}:i):[...items,{...product,quantity:1}]});
