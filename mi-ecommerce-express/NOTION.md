@@ -10,3 +10,6 @@ Sprints 1–4: catálogo, detalle, registro, login, carrito y checkout EJS; carr
 Sprint 3: búsqueda por nombre, filtro por categoría, orden por precio, productos relacionados y sugeridos en el modelo/servicio. React Detail consulta el recurso individual y sus relacionados, no toda la colección. El carrito React sincroniza pestañas por storage (no por WebSocket). Último build confirmado 190d3b2: 5 pruebas aprobadas, Vite compilado; cambios posteriores requieren nuevo build.
 
 Guía de estudio web y GUIA-DEFENSA.md actualizadas para esta rama (no describen el handler antiguo). Catálogo React aplica filtros y orden por API; se añade indicador de conexión y vaciado del carrito. Se agregan pruebas de JWT/bcrypt y servicio de productos con modelos simulados; no equivalen a integración con Neon.
+
+
+Autenticación JWT: [FLUJO-JWT.md](./FLUJO-JWT.md) — recorrido de login React → Express → bcrypt → generación del token → localStorage → Bearer → middleware de verificación, seguridad y diferencia con sesiones SSR.
